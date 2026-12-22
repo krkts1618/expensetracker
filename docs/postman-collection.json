@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "PennyWise API — Phase 4",
+    "description": "Postman collection covering Health, Auth, Transaction CRUD + Filters/Pagination, and Monthly Budget CRUD + Expense Calculations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "transactionId", "value": "" },
+    { "key": "budgetId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"Password123!\",\n  \"confirmPassword\": \"Password123!\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "Transactions - Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Weekly Groceries\",\n  \"amount\": 125.5,\n  \"type\": \"expense\",\n  \"category\": \"Food\",\n  \"date\": \"2026-12-22\",\n  \"description\": \"Fresh market run\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/transactions", "host": ["{{baseUrl}}"], "path": ["transactions"] }
+      }
+    },
+    {
+      "name": "Transactions - List with Filters & Pagination",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/transactions?search=groceries&type=expense&category=Food&sortOrder=desc&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["transactions"]
+        }
+      }
+    },
+    {
+      "name": "Transactions - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 140.0,\n  \"title\": \"Updated Groceries\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/transactions/{{transactionId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["transactions", "{{transactionId}}"]
+        }
+      }
+    },
+    {
+      "name": "Transactions - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/transactions/{{transactionId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["transactions", "{{transactionId}}"]
+        }
+      }
+    },
+    {
+      "name": "Budgets - Create Monthly Budget",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"month\": 12,\n  \"year\": 2026,\n  \"monthlyLimit\": 1500\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/budgets", "host": ["{{baseUrl}}"], "path": ["budgets"] }
+      }
+    },
+    {
+      "name": "Budgets - Get Period Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/budgets/12/2026",
+          "host": ["{{baseUrl}}"],
+          "path": ["budgets", "12", "2026"]
+        }
+      }
+    },
+    {
+      "name": "Budgets - Update Limit",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"monthlyLimit\": 1800\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/budgets/{{budgetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["budgets", "{{budgetId}}"]
+        }
+      }
+    },
+    {
+      "name": "Budgets - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/budgets/{{budgetId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["budgets", "{{budgetId}}"]
+        }
+      }
+    },
+    {
+      "name": "Analytics - Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/analytics/dashboard?month=12&year=2026",
+          "host": ["{{baseUrl}}"],
+          "path": ["analytics", "dashboard"]
+        }
+      }
+    },
+    {
+      "name": "Reports - Monthly Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/reports/monthly?month=12&year=2026",
+          "host": ["{{baseUrl}}"],
+          "path": ["reports", "monthly"]
+        }
+      }
+    },
+    {
+      "name": "Reports - Category Breakdown",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/reports/category?month=12&year=2026",
+          "host": ["{{baseUrl}}"],
+          "path": ["reports", "category"]
+        }
+      }
+    },
+    {
+      "name": "Reports - Export CSV",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/reports/export?month=12&year=2026",
+          "host": ["{{baseUrl}}"],
+          "path": ["reports", "export"]
+        }
+      }
+    }
+  ]
+}

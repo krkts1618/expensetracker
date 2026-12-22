@@ -1,0 +1,29 @@
+{
+  "name": "pennywise-server",
+  "version": "0.3.0",
+  "private": true,
+  "description": "PennyWise backend REST API (Phase 3: bcrypt + JWT authentication, RBAC/ownership isolation, security hardening)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/nodemon/bin/nodemon.js server.js",
+    "start": "node server.js",
+    "seed": "node scripts/seedData.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
