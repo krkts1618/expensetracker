@@ -180,3 +180,4 @@ See [docs/development-roadmap.md](docs/development-roadmap.md) for the full 6-ph
 5. **Phase 5 — Financial Analytics, Reports & CSV Export *(Current)***
 6. Phase 6 — Testing, Hardening & Deployment Readiness
 "# expense" 
+"# expensetracker" 
