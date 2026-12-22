@@ -20,6 +20,10 @@ export function createApp(config) {
   const app = express();
 
   app.disable('x-powered-by');
+  if (config.isProduction) {
+    // Trust first reverse-proxy hop (Render, Railway, Fly) so rate limiting uses client IP
+    app.set('trust proxy', 1);
+  }
   app.use(helmet());
 
   app.use(
